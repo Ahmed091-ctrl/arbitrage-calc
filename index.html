@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbitrage Calc — Mint Flow Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #08070b; color: #ffffff; font-family: 'Space Grotesk', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 24px; }
+        .input-box { background: rgba(0, 0, 0, 0.5); border: 1px solid #333; color: white; padding: 12px; border-radius: 12px; width: 100%; font-size: 1.1rem; }
+        .purple-glow { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+        .gold-text { color: #fbbf24; }
+    </style>
+</head>
+<body class="p-6 max-w-lg mx-auto">
+
+    <header class="text-center py-8">
+        <h1 class="text-3xl font-bold tracking-tighter text-purple-500">MINT<span class="text-white">CALC</span></h1>
+        <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Smart Arbitrage Tool</p>
+    </header>
+
+    <div class="glass-card p-6 mb-6 purple-glow">
+        <h2 class="text-sm font-bold mb-4 gold-text uppercase">Profit Calculator</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="text-[10px] text-gray-400 uppercase">Capital (Naira)</label>
+                <input type="number" id="capital" value="100000" oninput="calc()" class="input-box focus:border-purple-500 outline-none">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="text-[10px] text-gray-400 uppercase">Buy Rate (₦/$)</label>
+                    <input type="number" id="buyRate" value="1500" oninput="calc()" class="input-box">
+                </div>
+                <div>
+                    <label class="text-[10px] text-gray-400 uppercase">Sell Rate (₦/$)</label>
+                    <input type="number" id="sellRate" value="1515" oninput="calc()" class="input-box">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 p-4 bg-purple-900/20 rounded-2xl border border-purple-500/30 text-center">
+            <p class="text-[10px] text-purple-300 uppercase">Estimated Net Profit</p>
+            <h3 id="profitResult" class="text-3xl font-bold text-green-400 mt-1">₦1,000</h3>
+        </div>
+    </div>
+
+    <h3 class="text-[10px] text-gray-500 uppercase tracking-widest mb-4 px-2">Top Exchanges for Arbitrage</h3>
+    
+    <div class="space-y-3">
+        <a href="https://www.bybit.com/invite?ref=Z8VPGGR" target="_blank" class="flex justify-between items-center glass-card p-4 hover:border-purple-500 transition-all">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center text-black font-bold">B</div>
+                <div>
+                    <p class="font-bold">Trade on Bybit</p>
+                    <p class="text-[10px] text-gray-500">Low Fees for P2P Merchants</p>
+                </div>
+            </div>
+            <span class="text-purple-500">→</span>
+        </a>
+    </div>
+
+    <script>
+        function calc() {
+            const capital = parseFloat(document.getElementById('capital').value);
+            const buy = parseFloat(document.getElementById('buyRate').value);
+            const sell = parseFloat(document.getElementById('sellRate').value);
+            
+            if (buy > 0 && sell > 0) {
+                // Calculate units bought
+                const units = capital / buy;
+                // Calculate sell value
+                const sellVal = units * sell;
+                // Calculate profit minus 0.1% transaction fee estimate
+                const profit = (sellVal - capital) - (capital * 0.001);
+                
+                document.getElementById('profitResult').innerText = "₦" + Math.round(profit).toLocaleString();
+            }
+        }
+        calc(); // Initial calculation
+    </script>
+
+</body>
+</html>
